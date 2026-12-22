@@ -19,6 +19,8 @@ This repository contains the code developed for automating the creation and veri
 - Enhances accuracy and granularity of work records.
 
 ## Usage
+Use a supported Node.js version (22.22.2+ in the 22.x line, or 24.15.0+ in the 24.x line). Run `yarn install` from the repository root before building. To regenerate the checked-in editor SDKs, use `yarn dlx @yarnpkg/sdks vscode` as needed.
+
 Navigate to the workorder app folder then call
 ```
 yarn dev

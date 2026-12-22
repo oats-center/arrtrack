@@ -1,6 +1,6 @@
-import type { Point, Road } from './types';
+import type { Point, Road } from './types.js';
 import { distance, Point as TurfPoint } from '@turf/turf';
-import {fetchMileMarkersForRoad} from './fetch';
+import {fetchMileMarkersForRoad} from './fetch.js';
 import log from './log.js';
 
 const { info } = log.get('milemarker');

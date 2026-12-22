@@ -15,7 +15,16 @@
     "dayjs": "^1.11.7"
   },
   "devDependencies": {
-    "@yarnpkg/sdks": "^3.0.0-rc.40",
     "typescript": "^4.9.5"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "resolutions": {
+    "ajv@npm:8.12.0": "npm:^8.20.0",
+    "file-type@npm:^18.0.0": "npm:^21.3.1",
+    "jszip@npm:~0.2.1": "npm:^3.10.1",
+    "vite@npm:^6.0.0 || ^7.0.0 || ^8.0.0": "npm:6.4.6",
+    "@types/node@npm:*": "npm:^20.19.0"
   }
 }

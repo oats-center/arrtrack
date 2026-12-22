@@ -1,0 +1,52 @@
+diff --git a/lib/fromZip.js b/lib/fromZip.js
+--- a/lib/fromZip.js
++++ b/lib/fromZip.js
+@@ -2,10 +2,8 @@
+ var JSZip = require('jszip');
+ var toArray = require('./util').toArray;
+ var read = require('./read');
+-var Promise = require('lie');
+ module.exports = function(buffer) {
+-  return new Promise(function(yes) {
+-    var zip = new JSZip(buffer);
++  return JSZip.loadAsync(buffer).then(async function(zip) {
+     var unzippedFiles = zip.file(/a0{1,7}(?:[^2-8]|[190a-z]|(?:[1-9a-z]+[0-9a-z]+))\.(?:gdbtable|gdbtablx)/);
+     var tableA = {};
+     var tablxA = {};
+@@ -18,14 +16,13 @@
+     });
+     var table = toArray(tableA);
+     var tablx = toArray(tablxA);
+-    function readFile(num) {
+-      if(process.browser){
+-        return read(table[num].asArrayBuffer(), tablx[num].asArrayBuffer());
+-      }else{
+-        return read(table[num].asNodeBuffer(), tablx[num].asNodeBuffer());
+-      }
++    async function readFile(num) {
++      var type = process.browser ? 'arraybuffer' : 'nodebuffer';
++      var tableData = await table[num].async(type);
++      var tablxData = await tablx[num].async(type);
++      return read(tableData, tablxData);
+     }
+-    var files = readFile(0);
++    var files = await readFile(0);
+     var names = {};
+     var i = 1;
+     files.forEach(function(name) {
+@@ -34,11 +31,11 @@
+       }
+     });
+     var out = {};
+-    Object.keys(names).forEach(function(key) {
+-      out[key] = readFile(names[key]);
+-    });
++    for (var key of Object.keys(names)) {
++      out[key] = await readFile(names[key]);
++    }
+ 
+-    yes(out);
++    return out;
+ 
+   });
+ };

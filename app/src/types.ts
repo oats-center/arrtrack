@@ -1,5 +1,10 @@
 import type { Dayjs } from 'dayjs';
-export type { Point, Track, VehicleDayTrack, VehicleDayTracks, DayTracks } from '@track-patch/lib';
+// The legacy OADA API returns timestamp-keyed tracks, unlike the newer CSV app.
+export type Point = { lat: number; lon: number; speed: number; time: string | number };
+export type Track = Record<string, Point>;
+export type VehicleDayTrack = { tracks: Record<string, Track> };
+export type VehicleDayTracks = Record<string, VehicleDayTrack>;
+export type DayTracks = Record<string, VehicleDayTracks>;
 import type { Position } from 'geojson';
 
 export type GeoJSONLineProps = {

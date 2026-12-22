@@ -6,7 +6,6 @@ import uniqolor from 'uniqolor';
 import debug from 'debug';
 import { connect } from '@oada/client';
 import { minspeed, maxspeed } from '../util';
-import { getAccessToken } from '@oada/id-client/dist/browser';
 
 const warn = debug("@trackpatch/app#actions:warn");
 const info = debug("@trackpatch/app#actions:info");
@@ -45,13 +44,6 @@ export const authorize = action('authorize', async () => {
     state.page = 'get-token';
     info('Have a domain of ', _domain, ', but no token so starting login process');
     return;
-    /*
-    const redirect = window.location.origin + '/track-patch/handleOAuthRedirect.html';
-    const results = await getAccessToken(_domain, { 
-      metadata: { redirect_uris: [ redirect ] },
-    });
-    info('results of getAccessToekn are: ', results);
-    */
   }
 
   // Otherwise, we can go ahead and connect
